@@ -1,0 +1,417 @@
+/* gifter start */
+.wheel-wrapper {
+  max-width: 970px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 1px solid rgba(113, 186, 16, 0.1);
+}
+
+.wheel-header {
+  margin-bottom: 32px;
+}
+
+.wheel-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.wheel-title .highlight-text {
+  color: #ff4757;
+  position: relative;
+}
+
+.wheel-title .highlight-text::after {
+  content: '🎡';
+  margin-left: 8px;
+  font-size: 28px;
+}
+
+.wheel-subtitle {
+  font-size: 18px;
+  color: #4a4a5a;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.wheel-subtitle .green-text {
+  color: #71ba10;
+  font-weight: 600;
+}
+
+/* ----- Слайдер с карточками ----- */
+.slider-container {
+  position: relative;
+  margin: 20px 0 30px;
+  padding: 20px 0;
+  overflow: hidden;
+  user-select: none;
+  border-radius: 24px;
+  background: #fafbfc;
+}
+
+.slider-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 8px 0;
+  will-change: transform;
+}
+
+.prize-card {
+  flex: 0 0 calc(33.333% - 10.7px);
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px 12px 20px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid #eef0f3;
+  transform: scale(0.85);
+  cursor: default;
+}
+
+.prize-card.active {
+  opacity: 1;
+  transform: scale(1.1);
+  border-color: #ff7f23;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(255, 127, 35, 0.2);
+  z-index: 2;
+  position: relative;
+}
+
+.prize-card .card-image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  max-width: 120px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f8f9fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #eef0f3;
+  transition: all 0.3s ease;
+}
+
+.prize-card.active .card-image {
+  border-color: #71ba10;
+  box-shadow: 0 4px 16px rgba(113, 186, 16, 0.2);
+}
+
+.prize-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.prize-card .card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+
+.prize-card .card-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: #ff4757;
+  color: white;
+}
+
+.prize-card.active .card-badge {
+  background: #71ba10;
+  animation: badgePulse 1.5s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Тень под активной карточкой для эффекта "выдвижения" */
+.prize-card.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 20%;
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(255, 127, 35, 0.15) 0%, transparent 70%);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+/* ----- Форма ----- */
+.wheel-form {
+  max-width: 560px;
+  margin: 0 auto 12px;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.input-field {
+  flex: 1 1 180px;
+  padding: 14px 18px;
+  border: 2px solid #e0e3e8;
+  border-radius: 14px;
+  font-size: 15px;
+  background: white;
+  outline: none;
+  transition: 0.2s;
+  font-family: inherit;
+  color: #1a1a2e;
+}
+
+.input-field:focus {
+  border-color: #71ba10;
+  box-shadow: 0 0 0 4px rgba(113, 186, 16, 0.1);
+}
+
+.input-field::placeholder {
+  color: #a0a3b0;
+}
+
+.btn-spin {
+  flex: 1 1 160px;
+  padding: 14px 28px;
+  background: #ff7f23;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 24px rgba(255, 127, 35, 0.3);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-spin:hover:not(:disabled) {
+  background: #e86f1a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255, 127, 35, 0.35);
+}
+
+.btn-spin:disabled {
+  background: #b0b5c4;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-spin .icon {
+  font-size: 22px;
+}
+
+.btn-spin.spinning {
+  background: #ff4757;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.98); }
+}
+
+/* ----- Согласие ----- */
+.privacy-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #4a4a5a;
+  margin: 14px 0 4px;
+  flex-wrap: wrap;
+}
+
+.privacy-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #71ba10;
+  cursor: pointer;
+}
+
+.privacy-check a {
+  color: #71ba10;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.privacy-check a:hover {
+  border-bottom-color: #71ba10;
+}
+
+/* ----- Результат ----- */
+.result-box {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #f0f9e8 0%, #e8f5e0 100%);
+  border-radius: 20px;
+  border-left: 6px solid #71ba10;
+  display: none;
+  text-align: left;
+  animation: fadeSlide 0.5s ease;
+}
+
+.result-box.show {
+  display: block !important;
+}
+
+.result-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #1a1a2e;
+}
+
+.result-title .prize-name {
+  color: #ff4757;
+}
+
+.result-desc {
+  font-size: 15px;
+  color: #2d3748;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.result-desc .highlight {
+  color: #71ba10;
+  font-weight: 600;
+}
+
+.result-desc small {
+  color: #6b7280;
+  font-size: 13px;
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(113, 186, 16, 0.15);
+}
+
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Адаптив ----- */
+@media (max-width: 1024px) {
+  .prize-card {
+    flex: 0 0 calc(33.333% - 10.7px);
+  }
+}
+
+@media (max-width: 768px) {
+  .wheel-wrapper {
+    padding: 24px 16px;
+    margin: 20px 12px;
+    border-radius: 24px;
+  }
+
+  .wheel-title {
+    font-size: 24px;
+  }
+
+  .wheel-subtitle {
+    font-size: 15px;
+  }
+
+  .prize-card {
+    flex: 0 0 calc(50% - 8px);
+    padding: 12px 8px 16px;
+  }
+
+  .prize-card.active {
+    transform: scale(1.08);
+  }
+
+  .prize-card .card-image {
+    max-width: 80px;
+  }
+
+  .prize-card .card-name {
+    font-size: 12px;
+  }
+
+  .input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input-field {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .btn-spin {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .result-box {
+    padding: 16px 18px;
+  }
+
+  .result-title {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .prize-card {
+    flex: 0 0 calc(100% - 40px);
+    padding: 16px;
+  }
+
+  .prize-card.active {
+    transform: scale(1.05);
+  }
+
+  .prize-card .card-image {
+    max-width: 100px;
+  }
+
+  .prize-card .card-name {
+    font-size: 14px;
+  }
+
+  .wheel-title {
+    font-size: 20px;
+  }
+
+  .wheel-subtitle {
+    font-size: 14px;
+  }
+}
+/* gifter end */
